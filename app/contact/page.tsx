@@ -41,7 +41,7 @@ export default function ContactPage() {
             
             <div className="space-y-4">
               <div className="flex gap-2.5">
-                <Clock className="h-4.5 w-4.5 text-brand-green shrink-0 mt-0.5" />
+                <Clock className="h-4.5 w-4.5 text-brand-blue shrink-0 mt-0.5" />
                 <div>
                   <span className="text-slate-900 block font-bold">Data Inquiries Response SLA</span>
                   <span className="text-slate-600 block leading-relaxed">Typical dataset extract queries are scoped and quoted within 12 business hours.</span>
@@ -73,7 +73,7 @@ export default function ContactPage() {
           <div className="lg:col-span-7 glass-panel rounded-2xl p-6 lg:p-8">
             {submitted ? (
               <div className="py-12 text-center space-y-4">
-                <CheckCircle2 className="h-12 w-12 text-brand-green mx-auto animate-pulse" />
+                <CheckCircle2 className="h-12 w-12 text-brand-blue mx-auto animate-pulse" />
                 <h3 className="text-xl font-bold text-slate-900">Message Received</h3>
                 <p className="text-xs text-slate-600 max-w-xs mx-auto leading-relaxed">
                   Thank you, {formData.name}. A Veltria desk lead is reviewing your inquiry details and will respond shortly.
@@ -97,7 +97,7 @@ export default function ContactPage() {
                       onClick={() => setInquiryType("data")}
                       className={`p-3 rounded-lg border text-left font-semibold transition-all ${
                         inquiryType === "data"
-                          ? "bg-slate-100 border-brand-green text-slate-900"
+                          ? "bg-slate-100 border-brand-blue text-slate-900"
                           : "bg-slate-50/50 border-slate-200 text-slate-600 hover:bg-slate-100"
                       }`}
                     >
@@ -184,7 +184,7 @@ export default function ContactPage() {
 
         {/* Security / Privacy reassurance card */}
         <div className="p-6 rounded-2xl bg-slate-50 border border-slate-200 max-w-4xl mx-auto flex flex-col sm:flex-row items-center gap-4 shadow-sm">
-          <ShieldCheck className="h-8 w-8 text-brand-green shrink-0" />
+          <ShieldCheck className="h-8 w-8 text-brand-blue shrink-0" />
           <div className="space-y-1 text-center sm:text-left">
             <h4 className="text-xs font-bold text-slate-900 uppercase tracking-wider">Confidentiality Assured</h4>
             <p className="text-xs text-slate-600 leading-relaxed">

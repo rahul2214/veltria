@@ -10,14 +10,27 @@ import {
   CheckCircle,
   BarChart3,
   ChevronRight,
+  ChevronLeft,
+  Quote,
+  Star,
+  HelpCircle,
+  Plus,
+  Minus,
 } from "lucide-react";
 import { dashboards } from "@/data/dashboards";
 import { reviews } from "@/data/reviews";
+import { faqs } from "@/data/faqs";
 
 export default function Home() {
   const [activeTab, setActiveTab] = useState("data");
   const [count, setCount] = useState(750000);
   const [isMounted, setIsMounted] = useState(false);
+  const [currentReviewIndex, setCurrentReviewIndex] = useState(0);
+  const [openFAQIndex, setOpenFAQIndex] = useState<number | null>(null);
+
+  const toggleFAQ = (index: number) => {
+    setOpenFAQIndex((prev) => (prev === index ? null : index));
+  };
 
   // Simple count-up animation for verified companies
   useEffect(() => {
@@ -39,6 +52,14 @@ export default function Home() {
     return () => clearInterval(timer);
   }, []);
 
+  // Auto-scrolling reviews timer
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setCurrentReviewIndex((prev) => (prev + 1) % reviews.length);
+    }, 4500);
+    return () => clearInterval(timer);
+  }, []);
+
   return (
     <div className="relative overflow-hidden bg-white">
       {/* Background gradients */}
@@ -54,7 +75,7 @@ export default function Home() {
             
             <h1 className="text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl md:text-6xl leading-[1.1]">
               Verified data. <br />
-              <span className="bg-gradient-to-r from-brand-blue via-indigo-600 to-brand-green bg-clip-text text-transparent">
+              <span className="text-brand-blue">
                 Interfaces that earn trust.
               </span>
             </h1>
@@ -68,7 +89,7 @@ export default function Home() {
                 href="https://data.veltria.in"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 px-6 py-3 rounded-lg bg-brand-green text-black font-semibold hover:bg-brand-green/90 transition-all shadow-lg shadow-brand-green/10 text-sm"
+                className="flex items-center gap-2 px-6 py-3 rounded-lg bg-brand-blue text-white font-semibold hover:bg-brand-blue/90 transition-all shadow-lg shadow-brand-blue/10 text-sm"
               >
                 Explore Veltria Data
                 <Database className="h-4 w-4" />
@@ -82,13 +103,6 @@ export default function Home() {
                 Explore Veltria Studio
                 <PenTool className="h-4 w-4" />
               </a>
-              <Link
-                href="/dashboards"
-                className="flex items-center justify-center gap-1.5 px-5 py-3 rounded-lg text-slate-600 font-semibold hover:text-slate-900 transition-colors text-sm"
-              >
-                See dashboards
-                <ArrowRight className="h-4 w-4" />
-              </Link>
             </div>
           </div>
 
@@ -114,7 +128,7 @@ export default function Home() {
                   onClick={() => setActiveTab("data")}
                   className={`flex-1 py-2.5 font-medium border-b-2 transition-all flex items-center justify-center gap-1.5 ${
                     activeTab === "data"
-                      ? "border-brand-green text-brand-green bg-white"
+                      ? "border-brand-blue text-brand-blue bg-white"
                       : "border-transparent text-slate-500 hover:text-slate-950"
                   }`}
                 >
@@ -295,19 +309,19 @@ export default function Home() {
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
           {/* Veltria Data */}
-          <div className="glass-panel glass-panel-hover rounded-2xl p-8 space-y-6 relative overflow-hidden flex flex-col justify-between border-t-2 border-t-brand-green/20">
+          <div className="glass-panel glass-panel-hover rounded-2xl p-8 space-y-6 relative overflow-hidden flex flex-col justify-between border-t-2 border-t-brand-blue/20">
             <div className="space-y-4">
-              <div className="h-12 w-12 rounded-lg bg-brand-green/5 flex items-center justify-center border border-brand-green/10">
-                <Database className="h-6 w-6 text-brand-green" />
+              <div className="h-12 w-12 rounded-lg bg-brand-blue/5 flex items-center justify-center border border-brand-blue/10">
+                <Database className="h-6 w-6 text-brand-blue" />
               </div>
               <h3 className="text-2xl font-bold text-slate-900">Veltria Data</h3>
               <p className="text-sm text-slate-600 leading-relaxed">
                 US and Europe private-company database for deal sourcing, TAM sizing, market mapping, CRM enrichment, territory planning, and account-list building. Focused entirely on clean firmographics without privacy risks.
               </p>
               <ul className="space-y-2 text-xs text-slate-500">
-                <li className="flex items-center gap-2"><CheckCircle className="h-3.5 w-3.5 text-brand-green" /> 750k+ private firmographies mapped</li>
-                <li className="flex items-center gap-2"><CheckCircle className="h-3.5 w-3.5 text-brand-green" /> Historical revenue & employee ranges</li>
-                <li className="flex items-center gap-2"><CheckCircle className="h-3.5 w-3.5 text-brand-green" /> Human-reviewed custom exports</li>
+                <li className="flex items-center gap-2"><CheckCircle className="h-3.5 w-3.5 text-brand-blue" /> 750k+ private firmographies mapped</li>
+                <li className="flex items-center gap-2"><CheckCircle className="h-3.5 w-3.5 text-brand-blue" /> Historical revenue & employee ranges</li>
+                <li className="flex items-center gap-2"><CheckCircle className="h-3.5 w-3.5 text-brand-blue" /> Human-reviewed custom exports</li>
               </ul>
             </div>
             <div className="pt-6">
@@ -315,7 +329,7 @@ export default function Home() {
                 href="https://data.veltria.in"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-brand-green font-semibold text-sm hover:translate-x-1 transition-transform"
+                className="inline-flex items-center gap-2 text-brand-blue font-semibold text-sm hover:translate-x-1 transition-transform"
               >
                 Build a private company list <ArrowRight className="h-4 w-4" />
               </a>
@@ -352,138 +366,168 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Showcases Previews Grid */}
-      <section className="bg-slate-50/50 py-20 border-t border-slate-100">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-16">
+
+
+      {/* Redesigned Auto-Scrolling Reviews / Testimonials Section */}
+      <section className="relative mx-auto max-w-5xl px-4 py-20 sm:px-6 lg:px-8">
+        {/* Decorative Background Orb */}
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[350px] w-[350px] rounded-full bg-brand-blue/5 blur-[100px] pointer-events-none" />
+
+        <div className="text-center max-w-2xl mx-auto mb-12 space-y-3 relative z-10">
+          <h2 className="text-3xl font-extrabold text-slate-900 sm:text-4xl tracking-tight">
+            Trusted by Mid-Market Teams
+          </h2>
+          <p className="text-xs text-slate-500">
+            Client names and data are anonymized to comply with strict operational NDAs.
+          </p>
+        </div>
+
+        {/* Carousel Container */}
+        <div className="relative z-10 glass-panel rounded-3xl p-8 md:p-12 border border-slate-200/80 shadow-xl max-w-4xl mx-auto flex flex-col justify-between min-h-[340px]">
           
-          {/* Data Showcase Preview */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            <div className="lg:col-span-5 space-y-4">
-              <div className="text-xs font-bold text-brand-green uppercase tracking-wider">01 / Data Showcase</div>
-              <h3 className="text-2xl font-extrabold text-slate-900 tracking-tight sm:text-3xl">
-                Explore Private Markets with Defensible Firmographics
-              </h3>
-              <p className="text-sm text-slate-600 leading-relaxed">
-                Veltria Data Showcase allows you to interact with our schema, configure regional filter bounds, and estimate counts before executing custom reports. No hidden fields, no broken data structures.
-              </p>
-              <div className="pt-2">
-                <Link
-                  href="/data-showcase"
-                  className="inline-flex items-center gap-2 text-xs font-semibold px-4 py-2.5 rounded-lg bg-slate-100 border border-slate-200 text-slate-900 hover:bg-slate-200 transition-colors"
-                >
-                  Configure list filters <ChevronRight className="h-3.5 w-3.5" />
-                </Link>
-              </div>
-            </div>
-            <div className="lg:col-span-7 bg-white border border-slate-200 rounded-xl p-4 font-mono text-[10px] text-slate-600 overflow-x-auto no-scrollbar shadow-sm">
-              <div className="min-w-[500px]">
-                <div className="grid grid-cols-5 pb-2 border-b border-slate-200 text-slate-900 font-bold">
-                  <span>Company Domain</span>
-                  <span>Region</span>
-                  <span>Sector</span>
-                  <span>Est. Revenue</span>
-                  <span>Headcount</span>
-                </div>
-                <div className="divide-y divide-slate-100 pt-2">
-                  <div className="grid grid-cols-5 py-2">
-                    <span className="text-brand-blue font-semibold">nordwind.com</span>
-                    <span>US - East</span>
-                    <span>SaaS Tech</span>
-                    <span>$12.4M</span>
-                    <span>84</span>
-                  </div>
-                  <div className="grid grid-cols-5 py-2">
-                    <span className="text-brand-blue font-semibold">atlasmfg.de</span>
-                    <span>EU - DE</span>
-                    <span>Industrial Mfg</span>
-                    <span>$32.0M</span>
-                    <span>245</span>
-                  </div>
-                  <div className="grid grid-cols-5 py-2">
-                    <span className="text-brand-blue font-semibold">sablehotels.co.uk</span>
-                    <span>EU - UK</span>
-                    <span>Hospitality</span>
-                    <span>$24.8M</span>
-                    <span>110</span>
-                  </div>
-                </div>
-              </div>
-            </div>
+          {/* Translucent Quote Icon */}
+          <div className="absolute top-6 left-6 opacity-5 text-brand-blue pointer-events-none">
+            <Quote className="h-24 w-24 fill-current" />
           </div>
 
-          {/* Dashboards Preview */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            <div className="lg:col-span-7 order-last lg:order-first">
-              <div className="grid grid-cols-2 gap-4">
-                {dashboards.slice(0, 4).map((db) => (
-                  <div key={db.slug} className="p-4 rounded-xl bg-white border border-slate-200 space-y-2 shadow-sm">
-                    <div className="text-[10px] text-brand-blue font-semibold">{db.industry}</div>
-                    <h4 className="text-xs font-bold text-slate-900 leading-snug">{db.name}</h4>
-                    <div className="flex gap-2 pt-1">
-                      {db.metrics.slice(0, 2).map((m, i) => (
-                        <div key={i} className="flex-1 bg-slate-50 p-1.5 rounded text-center border border-slate-100">
-                          <div className="text-[8px] text-slate-500">{m.label}</div>
-                          <div className="text-[10px] font-bold text-slate-900">{m.value}</div>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-            <div className="lg:col-span-5 space-y-4">
-              <div className="text-xs font-bold text-brand-blue uppercase tracking-wider">02 / Dashboards Showcase</div>
-              <h3 className="text-2xl font-extrabold text-slate-900 tracking-tight sm:text-3xl">
-                Bespoke Dashboards built on React Primitive UI
-              </h3>
-              <p className="text-sm text-slate-600 leading-relaxed">
-                Explore fully coded dashboard prototypes rebuilding complex workflows for Fintech, SaaS, Healthcare, Real Estate, and Manufacturing. Experience how we build decision-ready visual pipelines.
-              </p>
-              <div className="pt-2">
-                <Link
-                  href="/dashboards"
-                  className="inline-flex items-center gap-2 text-xs font-semibold px-4 py-2.5 rounded-lg bg-slate-100 border border-slate-200 text-slate-900 hover:bg-slate-200 transition-colors"
+          <div className="relative overflow-hidden flex-1 flex flex-col justify-center">
+            {reviews.map((rev, idx) => {
+              const isActive = idx === currentReviewIndex;
+              return (
+                <div
+                  key={rev.id}
+                  className={`transition-all duration-700 ease-in-out transform flex flex-col justify-between space-y-6 ${
+                    isActive
+                      ? "opacity-100 translate-x-0 relative pointer-events-auto"
+                      : "opacity-0 translate-x-12 absolute inset-x-0 pointer-events-none"
+                  }`}
                 >
-                  View 8 Interactive Dashboards <ChevronRight className="h-3.5 w-3.5" />
-                </Link>
-              </div>
+                  {/* Rating Star Banner */}
+                  <div className="flex gap-1">
+                    {[...Array(5)].map((_, i) => (
+                      <Star key={i} className="h-4.5 w-4.5 fill-brand-blue text-brand-blue" />
+                    ))}
+                  </div>
+
+                  {/* Testimonial Text */}
+                  <p className="text-lg md:text-xl text-slate-800 font-medium italic leading-relaxed">
+                    “{rev.quote}”
+                  </p>
+
+                  {/* Author and Metric Info Footer */}
+                  <div className="pt-6 border-t border-slate-100 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                    <div className="flex items-center gap-4">
+                      
+                      <div>
+                        <div className="font-bold text-slate-900 text-sm leading-tight">{rev.role}</div>
+                        <div className="text-[10px] text-brand-blue font-mono mt-0.5">{rev.companyCategory}</div>
+                      </div>
+                    </div>
+
+                    {rev.metricsMentioned && (
+                      <div className="px-4 py-2 rounded-xl bg-brand-blue/5 border border-brand-blue/20 text-left font-mono">
+                        <span className="text-[9px] uppercase font-bold text-slate-500 block leading-none mb-1">Reported Outcome</span>
+                        <span className="text-xs font-bold text-brand-blue">{rev.metricsMentioned}</span>
+                      </div>
+                    )}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          {/* Navigation Controls */}
+          <div className="flex items-center justify-between pt-8 border-t border-slate-100 mt-6">
+            {/* Dots */}
+            <div className="flex gap-1.5">
+              {reviews.map((_, idx) => (
+                <button
+                  key={idx}
+                  onClick={() => setCurrentReviewIndex(idx)}
+                  className={`h-2 rounded-full transition-all duration-300 ${
+                    idx === currentReviewIndex ? "bg-brand-blue w-6" : "bg-slate-200 hover:bg-slate-300"
+                  }`}
+                  aria-label={`Go to slide ${idx + 1}`}
+                />
+              ))}
+            </div>
+
+            {/* Arrows */}
+            <div className="flex gap-2">
+              <button
+                onClick={() => setCurrentReviewIndex((prev) => (prev - 1 + reviews.length) % reviews.length)}
+                className="p-2 rounded-full border border-slate-200 bg-white hover:bg-slate-50 hover:text-brand-blue transition-colors text-slate-600 shadow-sm"
+                aria-label="Previous review"
+              >
+                <ChevronLeft className="h-4 w-4" />
+              </button>
+              <button
+                onClick={() => setCurrentReviewIndex((prev) => (prev + 1) % reviews.length)}
+                className="p-2 rounded-full border border-slate-200 bg-white hover:bg-slate-50 hover:text-brand-blue transition-colors text-slate-600 shadow-sm"
+                aria-label="Next review"
+              >
+                <ChevronRight className="h-4 w-4" />
+              </button>
             </div>
           </div>
 
         </div>
       </section>
 
-      {/* Review & Testimonials Strip */}
-      <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
-        <div className="text-center max-w-2xl mx-auto mb-12">
-          <h2 className="text-2xl font-extrabold text-slate-900 sm:text-3xl">
-            Trusted by Mid-Market Teams
+      {/* FAQ Section */}
+      <section className="mx-auto max-w-4xl px-4 py-20 sm:px-6 lg:px-8 space-y-12">
+        <div className="text-center space-y-3">
+          <h2 className="text-3xl font-extrabold text-slate-900 tracking-tight sm:text-4xl">
+            Frequently Asked Questions
           </h2>
-          <p className="text-xs text-slate-500 mt-2">
-            Client names and data are anonymized to comply with strict operational NDAs.
+          <p className="text-sm text-slate-600">
+            Learn more about our databases, data verification models, and custom software studio capabilities.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {reviews.slice(0, 3).map((rev) => (
-            <div key={rev.id} className="p-6 rounded-xl bg-slate-50 border border-slate-200 space-y-4 flex flex-col justify-between shadow-sm">
-              <p className="text-sm text-slate-700 italic leading-relaxed">
-                “{rev.quote}”
-              </p>
-              <div className="pt-4 border-t border-slate-200">
-                <div className="font-semibold text-slate-950 text-sm">{rev.author}</div>
-                <div className="text-xs text-slate-500">{rev.role}</div>
-                <div className="text-[10px] text-brand-green font-mono mt-1.5">{rev.companyCategory}</div>
+        <div className="space-y-4">
+          {faqs.map((faq, idx) => {
+            const isOpen = openFAQIndex === idx;
+            return (
+              <div
+                key={faq.id}
+                className="border border-slate-200 rounded-xl overflow-hidden bg-slate-55 shadow-sm transition-all"
+              >
+                <button
+                  onClick={() => toggleFAQ(idx)}
+                  className="w-full flex items-center justify-between p-5 text-left font-bold text-slate-900 text-sm hover:bg-slate-100/50 transition-colors"
+                >
+                  <span className="flex items-center gap-2.5">
+                    <HelpCircle className="h-4.5 w-4.5 text-brand-blue shrink-0" />
+                    {faq.question}
+                  </span>
+                  {isOpen ? (
+                    <Minus className="h-4 w-4 text-slate-500 shrink-0 ml-4" />
+                  ) : (
+                    <Plus className="h-4 w-4 text-slate-500 shrink-0 ml-4" />
+                  )}
+                </button>
+                <div
+                  className={`transition-all duration-300 ease-in-out overflow-hidden ${
+                    isOpen ? "max-h-[500px] border-t border-slate-200 bg-white" : "max-h-0"
+                  }`}
+                >
+                  <div className="p-5">
+                    <p className="text-xs text-slate-600 leading-relaxed pl-7">
+                      {faq.answer}
+                    </p>
+                  </div>
+                </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </section>
 
       {/* Final CTA */}
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="glass-panel rounded-3xl p-12 text-center space-y-6 max-w-4xl mx-auto border border-slate-200 relative overflow-hidden">
-          <div className="absolute inset-0 bg-gradient-to-r from-brand-blue/5 to-brand-green/5 opacity-50" />
+          <div className="absolute inset-0 bg-brand-blue/5 opacity-50" />
           <h2 className="text-3xl font-extrabold text-slate-900 sm:text-4xl">
             Build Defensibility Into Your Operations
           </h2>

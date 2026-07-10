@@ -11,12 +11,6 @@ export default function Navbar() {
 
   const links = [
     { name: "Home", href: "/" },
-    { name: "Products", href: "/products" },
-    { name: "Industries", href: "/industries" },
-    { name: "Data Showcase", href: "/data-showcase" },
-    { name: "Dashboards", href: "/dashboards" },
-    { name: "Projects", href: "/projects" },
-    { name: "Reviews", href: "/reviews" },
     { name: "About", href: "/about" },
     { name: "Insights", href: "/insights" },
     { name: "Contact", href: "/contact" },
@@ -28,7 +22,7 @@ export default function Navbar() {
         {/* Logo */}
         <div className="flex items-center gap-2">
           <Link href="/" className="flex items-center gap-2">
-            <span className="bg-gradient-to-r from-brand-blue to-brand-green bg-clip-text text-xl font-bold tracking-tight text-transparent">
+            <span className="text-brand-blue text-xl font-bold tracking-tight">
               VELTRIA
             </span>
           </Link>
@@ -58,7 +52,7 @@ export default function Navbar() {
             href="https://data.veltria.in"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-1 px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-brand-green bg-brand-green/5 text-brand-green hover:bg-brand-green/10 transition-all"
+            className="flex items-center gap-1 px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-brand-blue bg-brand-blue/5 text-brand-blue hover:bg-brand-blue/10 transition-all"
           >
             <Database className="h-3.5 w-3.5" />
             Data
@@ -110,7 +104,7 @@ export default function Navbar() {
               href="https://data.veltria.in"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center justify-center gap-1.5 py-2.5 rounded-lg text-sm font-semibold border border-brand-green bg-brand-green/5 text-brand-green hover:bg-brand-green/10 transition-all text-center"
+              className="flex items-center justify-center gap-1.5 py-2.5 rounded-lg text-sm font-semibold border border-brand-blue bg-brand-blue/5 text-brand-blue hover:bg-brand-blue/10 transition-all text-center"
             >
               <Database className="h-4 w-4" />
               Veltria Data

@@ -19,7 +19,7 @@ export default function MethodologyPage() {
           {/* Card 1 */}
           <div className="p-6 rounded-xl bg-slate-50 border border-slate-200 space-y-4 shadow-sm">
             <h3 className="text-base font-bold text-slate-950 flex items-center gap-1.5">
-              <Database className="h-5 w-5 text-brand-green" />
+              <Database className="h-5 w-5 text-brand-blue" />
               1. Compilation
             </h3>
             <p className="text-xs text-slate-600 leading-relaxed">
@@ -55,15 +55,15 @@ export default function MethodologyPage() {
           <h3 className="text-base font-bold text-slate-950">Sourcing Output Checklist</h3>
           <ul className="space-y-3 text-xs text-slate-600">
             <li className="flex items-center gap-2">
-              <CheckCircle2 className="h-4.5 w-4.5 text-brand-green shrink-0" />
+              <CheckCircle2 className="h-4.5 w-4.5 text-brand-blue shrink-0" />
               <span>Full compliance with CCPA, GDPR, and local privacy regulations.</span>
             </li>
             <li className="flex items-center gap-2">
-              <CheckCircle2 className="h-4.5 w-4.5 text-brand-green shrink-0" />
+              <CheckCircle2 className="h-4.5 w-4.5 text-brand-blue shrink-0" />
               <span>Human verification matching company-reported growth ranges.</span>
             </li>
             <li className="flex items-center gap-2">
-              <CheckCircle2 className="h-4.5 w-4.5 text-brand-green shrink-0" />
+              <CheckCircle2 className="h-4.5 w-4.5 text-brand-blue shrink-0" />
               <span>Continuous domain signals analysis tracking monthly traffic variations.</span>
             </li>
           </ul>

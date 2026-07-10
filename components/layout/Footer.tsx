@@ -4,10 +4,10 @@ export default function Footer() {
   return (
     <footer className="border-t border-slate-200 bg-slate-50 pt-16 pb-12">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8 mb-12">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8 mb-12">
           {/* Brand Info */}
           <div className="col-span-2 md:col-span-3 lg:col-span-2">
-            <span className="bg-gradient-to-r from-brand-blue to-brand-green bg-clip-text text-xl font-bold tracking-tight text-transparent">
+            <span className="text-brand-blue text-xl font-bold tracking-tight">
               VELTRIA
             </span>
             <p className="mt-4 text-sm text-slate-600 max-w-xs leading-relaxed">
@@ -19,16 +19,10 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Column 2: Products */}
+          {/* Column 2: Platforms */}
           <div>
-            <h3 className="text-sm font-semibold text-slate-900 tracking-wider uppercase">Products</h3>
+            <h3 className="text-sm font-semibold text-slate-900 tracking-wider uppercase">Platforms</h3>
             <ul className="mt-4 space-y-2.5 text-sm text-slate-600">
-              <li>
-                <Link href="/products" className="hover:text-slate-900 transition-colors">Veltria Data</Link>
-              </li>
-              <li>
-                <Link href="/products" className="hover:text-slate-900 transition-colors">Veltria Studio</Link>
-              </li>
               <li>
                 <a href="https://data.veltria.in" target="_blank" rel="noopener noreferrer" className="hover:text-slate-900 transition-colors flex items-center gap-1">
                   Data Platform
@@ -42,45 +36,17 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Column 3: Industries */}
-          <div>
-            <h3 className="text-sm font-semibold text-slate-900 tracking-wider uppercase">Industries</h3>
-            <ul className="mt-4 space-y-2.5 text-sm text-slate-600">
-              <li>
-                <Link href="/industries/manufacturing-industrial" className="hover:text-slate-900 transition-colors">Manufacturing</Link>
-              </li>
-              <li>
-                <Link href="/industries/technology-software" className="hover:text-slate-900 transition-colors">Software / SaaS</Link>
-              </li>
-              <li>
-                <Link href="/industries/healthcare-life-sciences" className="hover:text-slate-900 transition-colors">Healthcare</Link>
-              </li>
-              <li>
-                <Link href="/industries" className="hover:text-slate-900 transition-colors">All Industries</Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* Column 4: Work */}
+          {/* Column 3: Work */}
           <div>
             <h3 className="text-sm font-semibold text-slate-900 tracking-wider uppercase">Work</h3>
             <ul className="mt-4 space-y-2.5 text-sm text-slate-600">
-              <li>
-                <Link href="/dashboards" className="hover:text-slate-900 transition-colors">Dashboards</Link>
-              </li>
-              <li>
-                <Link href="/projects" className="hover:text-slate-900 transition-colors">Projects</Link>
-              </li>
-              <li>
-                <Link href="/reviews" className="hover:text-slate-900 transition-colors">Reviews</Link>
-              </li>
               <li>
                 <Link href="/methodology" className="hover:text-slate-900 transition-colors">Methodology</Link>
               </li>
             </ul>
           </div>
 
-          {/* Column 5: Company */}
+          {/* Column 4: Company */}
           <div>
             <h3 className="text-sm font-semibold text-slate-900 tracking-wider uppercase">Company</h3>
             <ul className="mt-4 space-y-2.5 text-sm text-slate-600">
@@ -92,9 +58,6 @@ export default function Footer() {
               </li>
               <li>
                 <Link href="/contact" className="hover:text-slate-900 transition-colors">Contact</Link>
-              </li>
-              <li>
-                <Link href="/faq" className="hover:text-slate-900 transition-colors">FAQs</Link>
               </li>
             </ul>
           </div>

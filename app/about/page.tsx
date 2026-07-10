@@ -44,7 +44,7 @@ export default function AboutPage() {
             </div>
             <div className="space-y-3">
               <div className="flex gap-2">
-                <Database className="h-4 w-4 text-brand-green shrink-0 mt-0.5" />
+                <Database className="h-4 w-4 text-brand-blue shrink-0 mt-0.5" />
                 <div>
                   <span className="text-slate-900 block font-bold">Data Precision (Input)</span>
                   <span className="text-slate-500 text-[10px]">750k+ firmographic records manually audited.</span>
