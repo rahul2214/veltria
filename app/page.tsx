@@ -16,6 +16,7 @@ import {
   HelpCircle,
   Plus,
   Minus,
+  Lock,
 } from "lucide-react";
 import { dashboards } from "@/data/dashboards";
 import { reviews } from "@/data/reviews";
@@ -246,6 +247,22 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Sleek Client Logo Strip (Social Proof) */}
+      <section className="border-b border-slate-200 bg-slate-50/50 py-8 relative z-10">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <p className="text-center text-[10px] font-bold tracking-widest text-slate-400 uppercase mb-4">
+            Trusted by operators at market-leading enterprises
+          </p>
+          <div className="flex flex-wrap items-center justify-center gap-x-12 gap-y-4 md:gap-x-20 opacity-55 select-none font-sans">
+            <span className="text-xs font-black text-slate-800 tracking-wider">HALVERN CAPITAL</span>
+            <span className="text-slate-800 font-extrabold tracking-widest text-[11px] font-mono">LEDGERLINE</span>
+            <span className="text-xs font-black text-slate-800 tracking-wider">MERIDIAN HEALTH</span>
+            <span className="text-slate-800 font-extrabold tracking-widest text-[11px] font-mono">SABLE RESORTS</span>
+            <span className="text-xs font-black text-slate-800 tracking-wider">KEYSTONE CO.</span>
+          </div>
+        </div>
+      </section>
+
       {/* Stats Row */}
       <section className="border-y border-slate-200 bg-slate-50 py-8">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -471,6 +488,58 @@ export default function Home() {
             </div>
           </div>
 
+        </div>
+      </section>
+
+      {/* Security & Compliance Badges Grid */}
+      <section className="border-y border-slate-200 bg-slate-50 py-16 relative z-10">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-12">
+          <div className="text-center max-w-xl mx-auto space-y-2">
+            <p className="text-2xl font-extrabold text-slate-900 sm:text-3xl">Audited Security Standards</p>
+            <p className="text-xs text-slate-500">Every dataset is ingested, processed, and stored under audited parameters.</p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="p-6 rounded-2xl bg-white border border-slate-200/60 shadow-sm space-y-3">
+              <div className="h-10 w-10 rounded-lg bg-blue-50 border border-blue-100 flex items-center justify-center text-brand-blue">
+                <Shield className="h-5 w-5" />
+              </div>
+              <h3 className="text-sm font-bold text-slate-900">SOC 2 Type II Workspace</h3>
+              <p className="text-xs text-slate-600 leading-relaxed">
+                Our internal pipeline workspaces and storage configurations comply with SOC 2 cybersecurity framework rules.
+              </p>
+            </div>
+
+            <div className="p-6 rounded-2xl bg-white border border-slate-200/60 shadow-sm space-y-3">
+              <div className="h-10 w-10 rounded-lg bg-blue-50 border border-blue-100 flex items-center justify-center text-brand-blue">
+                <Lock className="h-5 w-5" />
+              </div>
+              <h3 className="text-sm font-bold text-slate-900">GDPR & CCPA Compliant</h3>
+              <p className="text-xs text-slate-600 leading-relaxed">
+                Strict adherence to privacy guidelines. Zero email scraping, tracking databases, or personal telephone directories.
+              </p>
+            </div>
+
+            <div className="p-6 rounded-2xl bg-white border border-slate-200/60 shadow-sm space-y-3">
+              <div className="h-10 w-10 rounded-lg bg-blue-50 border border-blue-100 flex items-center justify-center text-brand-blue">
+                <CheckCircle className="h-5 w-5" />
+              </div>
+              <h3 className="text-sm font-bold text-slate-900">Dual verification SLA</h3>
+              <p className="text-xs text-slate-600 leading-relaxed">
+                Raw company datasets undergo algorithmic anomaly checks, followed by human analyst reviews before publication.
+              </p>
+            </div>
+
+            <div className="p-6 rounded-2xl bg-white border border-slate-200/60 shadow-sm space-y-3">
+              <div className="h-10 w-10 rounded-lg bg-blue-50 border border-blue-100 flex items-center justify-center text-brand-blue">
+                <BarChart3 className="h-5 w-5" />
+              </div>
+              <h3 className="text-sm font-bold text-slate-900">99.99% Uptime API</h3>
+              <p className="text-xs text-slate-600 leading-relaxed">
+                Highly available databases hosted on redundant server clusters to guarantee query flows in client integrations.
+              </p>
+            </div>
+          </div>
         </div>
       </section>
 
